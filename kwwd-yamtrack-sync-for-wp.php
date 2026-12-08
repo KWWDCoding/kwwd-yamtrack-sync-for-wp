@@ -3,7 +3,7 @@
  * Plugin Name: Yamtrack Sync For WordPress
  * Plugin URI:  https://www.kwwd.co.uk/blog/Yamtrack-To-WP
  * Description: Syncs your last watched media from Yamtrack which you can display in posts, pages & widgets via shortcodes
- * Version: 2.0.0
+ * Version: 2.0.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * License: GPL-2.0+
@@ -14,19 +14,24 @@
 
 // Stop anyone loading this file directly (outside WordPress)
 if ( ! defined( 'ABSPATH' ) ) exit;
+define( 'KWWD_YTWP_VERSION', '2.0.1' );
 
-/* ==========================================================================
-   UPDATE CHECKER (GITHUB Method)
-   ========================================================================== */
+/**************************************************************
+ * UPDATE CHECKER (GITHUB Method)
+ *************************************************************/
+
 require_once plugin_dir_path(__FILE__) . 'includes/plugin-update-checker/plugin-update-checker.php';
-use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
+use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
 
 $myUpdateChecker = PucFactory::buildUpdateChecker(
-    'https://github.com/KWWDCoding/kwwd-yamtrack-sync-for-wp/',
-    __FILE__,
-    'kwwd-yamtrack-sync-for-wp'
+	'https://github.com/KWWDCoding/kwwd-yamtrack-sync-for-wp/',
+	__FILE__,
+	'kwwd-yamtrack-sync-for-wp'
 );
-// Use the ZIPs attached to GitHub "Releases"
+
+//Set the branch that contains the stable release.
+$myUpdateChecker->setBranch('main');
+
 $myUpdateChecker->getVcsApi()->enableReleaseAssets();
 
 /** PLUGIN ICONS ***/
@@ -42,6 +47,10 @@ $myUpdateChecker->addResultFilter(function($info) {
     }
     return $info;
 });
+
+//Optional: If you're using a private repository, specify the access token like this:
+//$myUpdateChecker->setAuthentication('your-token-here');
+/***************** END PLUGIN UPDATE **************************/
 
 /* ==========================================================================
    1. PLUGIN SETUP & API REGISTRATION
